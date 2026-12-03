@@ -68,6 +68,7 @@ Do not use several separate one-shot commands for related checks. Batch them int
 
 - Prefer `cbrun-uv` when its project requirements are present.
 - Do not rely on the controller's `.venv`; it is not synced to workers.
+- `cbrun-uv` runs `uv sync --locked --all-extras --dev` on each new worker, so every `[project.optional-dependencies]` extra installs on every check. Put heavy packages that only some machines need (for example CUDA builds of JAX or PyTorch) in a `[dependency-groups]` group outside `dev`; workers then skip them, and the machines that need them select the group with `uv run --locked --group NAME`.
 
 ## R quick checks
 
@@ -104,7 +105,8 @@ Avoid separate cold starts for each test file or check. Let command output strea
 ## Crabbox failures and retries
 
 - Preserve and report the exact remote command exit code.
-- `INFRA_BUSY` with exit `75` means the machine-wide provisioning lock was not acquired within its finite wait. It is infrastructure contention, not a test failure or proof that a worker is ready; report the owner diagnostic and do not immediately churn another one-shot probe.
+- `INFRA_BUSY` with exit `75` means the machine-wide provisioning lock was not acquired within its 120-second wait. It is infrastructure contention, not a test failure or proof that a worker is ready. Report the owner from the message, wait 2-3 minutes, and retry: a job holds the lock only while it creates a worker (about 1-2 minutes), and a waiting job blocks no one.
+- A provisioning lock held for more than about 5 minutes is abnormal. Compare `sha256sum /usr/local/bin/cbrun` with the installed hash in the status table of `~/projects/crabbox-setup/README.md`; an older installed `cbrun` holds the lock for the whole `--once` run. Report a mismatch to the user, who decides whether to reinstall.
 - A healthy worker plus a nonzero exit code normally means a real test failure.
 - Infrastructure retry is appropriate only for idempotent tests, linting, and builds.
 
