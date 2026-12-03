@@ -1,6 +1,6 @@
 ---
 name: run-checks
-description: How to run tests, builds, type checks, installs, and other verification commands on this machine — locally, or on remote Crabbox workers when they are available. Use before running any test suite, build, type check, dependency install, migration, Docker build, or other expensive command. Also says which tests to run while iterating and when the full suite must run.
+description: How to run tests, builds, type checks, installs, and other verification commands on this machine — locally, or on remote Crabbox workers when they are available. Use before running any test suite, build, type check, dependency install, migration, Docker build, or other expensive command. Also says which tests to run while iterating and when the routine suite and opt-in slow checks must run.
 ---
 
 # Run checks
@@ -24,7 +24,7 @@ State which runner you chose and why in your first report of a check.
 
 ## Choose which tests to run
 
-Run a **targeted selection** while iterating, and the **full suite** once at
+Run a **targeted selection** while iterating, and the **routine suite** once at
 the end.
 
 - **Targeted selection:** the tests that exercise the change — tests for the
@@ -32,18 +32,26 @@ the end.
   them), and any tests a plan names. Select them with the test runner's own
   options, such as file paths, test IDs, `-k`, or markers for pytest, or
   `test_file()` and `filter` for testthat.
-- Make the full suite the selection when the change reaches code many tests
+- Make the routine suite the selection when the change reaches code many tests
   share — `conftest.py` or shared test helpers, configuration, dependency or
-  lock files, build settings, a widely imported module — or when the full
+  lock files, build settings, a widely imported module — or when the routine
   suite costs about as much as the selection.
 - After a failure, rerun just the failing tests, named explicitly, until they
   pass; then rerun the targeted selection. Name them rather than using
   pytest's `--lf`, whose cache is lost on fresh Crabbox workers.
-- **Full suite:** once the code is stable, run it once before reporting the
-  work complete. Reuse a passing full-suite result only for the same,
-  unchanged code, with its exact command and exit status recorded. Work with
-  no executable behaviour, such as documentation only, needs no run.
-- Report which tests ran: the selection, or the full suite.
+- **Routine suite:** once the code is stable, run the project's default routine
+  suite (excluding opt-in slow markers) once before reporting the work
+  complete. Reuse a passing routine-suite result only for the same, unchanged
+  code, with its exact command and exit status recorded. Work with no
+  executable behaviour, such as documentation only, needs no run.
+- **Opt-in slow checks:** run marked slow checks only when the change touches
+  the specific computation, sampler, or output they cover.
+- **Parallel runs and timings:** keep parallel execution enabled where
+  configured (such as `pytest-xdist`). When a suite feels slow, add
+  `--durations=15`; if the routine suite takes more than a few minutes or one
+  routine test takes tens of seconds, report the slowest tests in your handoff.
+- Report which tests ran: the selection, the routine suite, or any opt-in slow
+  checks.
 
 ## Local runner
 

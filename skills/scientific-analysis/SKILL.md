@@ -40,7 +40,7 @@ failures, and scientific validity.
 
 Use these as review tripwires, not quotas: six changed implementation or test
 files, two executable feature surfaces, one entrypoint, about 400 production
-additions, 500 test additions, and one comprehensive check command. Treat
+additions, 250 test additions, and one comprehensive check command. Treat
 these figures as expected values. An excess alone is non-blocking and does not
 require approval, a `REUSABLE` profile, or a split. Only a limit explicitly
 identified as hard by the user or an external authority is exact; otherwise
@@ -62,23 +62,26 @@ blanket statement that the workflow needs the machinery is insufficient.
 
 ## Proportionate Proof
 
-Test every supported scientific computation and workflow needed to establish
-correctness and reproducibility. Prefer direct end-to-end or composed-path proof
-over framework machinery. Add negative tests only for plausible errors that
-could otherwise produce a false valid result or violate an explicit workflow.
-Do not add generalized-input, compatibility, or external-consumer test matrices
-solely because an internal component could be reused.
+Test every supported scientific computation and workflow needed for correctness
+and reproducibility, while keeping the routine suite small and fast. Prefer
+direct end-to-end or composed-path proof over framework machinery, but keep it
+lean: run the composed workflow once on one tiny synthetic case, and test
+isolated logic and failure paths directly with minimal hand-built inputs. Add
+negative tests only for plausible errors that could produce a false valid result
+or break an explicit workflow. Avoid generalized-input or compatibility
+matrices, and keep genuinely slow checks (real sampling, real-data checks,
+figure rendering) opt-in outside the default routine suite.
 
 `SINGLE_USE` normally uses `ONE_CALL`. Its `IMPLEMENTATION_CHECKS` must combine
 all implementation-tier acceptance checks and relevant regressions in one exact
-command. When that command also runs the project's full suite, as is common
+command. When that command also runs the project's routine suite, as is common
 for a small single-use project, the plan declares:
 
 ```text
 FINAL_SUITE: REUSE_IMPLEMENTATION_CHECK
 ```
 
-Otherwise `FINAL_SUITE` names the full suite, which runs once at the end.
+Otherwise `FINAL_SUITE` names the routine suite, which runs once at the end.
 
 Use `STANDARD` for `REUSABLE` work or whenever one comprehensive call cannot
 provide credible proof; it keeps separate `IMPLEMENTATION_CHECKS` and
