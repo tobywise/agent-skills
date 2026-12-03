@@ -57,9 +57,9 @@ load `review-implementation` or `scientific-risk-review` for those steps.
 
 - Batch related targeted checks into one invocation when they can run
   sequentially.
-- Defer the full suite until the code is stable after review.
-- Run the full suite successfully at most once for the same code; don't rerun
-  a suite that already passed.
+- Defer the routine suite (`FINAL_SUITE`) until the code is stable after review.
+- Run it successfully at most once for the same code; don't rerun a suite that
+  already passed.
 - Never rerun an unchanged failure; rerun only after a relevant code change.
 - Reuse an earlier result only when it recorded the exact command, exit
   status, and runner outcome for the same, unchanged code.

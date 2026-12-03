@@ -71,7 +71,7 @@ RUNNER: <how commands run, per run-checks: e.g. `uv run` locally, or cbrun-uv on
 REQUIRED_INPUTS: <data, credentials, or services the checks need, or none>
 DEFERRED_INPUTS: <inputs deliberately left out of these checks, or none>
 IMPLEMENTATION_CHECKS: <one exact command for the targeted selection: the tests covering the change, cheapest first>
-FINAL_SUITE: <one exact command for the full suite>
+FINAL_SUITE: <one exact command for the routine suite, plus any opt-in slow checks this change actually affects>
 RUN_BUDGET: <expected number of check invocations, with a one-line justification>
 ```
 
@@ -79,12 +79,17 @@ RUN_BUDGET: <expected number of check invocations, with a one-line justification
   plan alone, never left for whoever runs it to choose.
 - `IMPLEMENTATION_CHECKS` covers every acceptance item plus relevant
   regressions, in one invocation, cheapest first. It names its tests by file,
-  test ID, or marker; when it runs the full suite instead, the plan states
+  test ID, or marker; when it runs the routine suite instead, the plan states
   which `run-checks` reason applies.
+- Keep planned tests small and fast, per the global execution policy: share
+  fixtures and small end-to-end runs across contracts, name existing tests to
+  extend or remove, and put genuinely expensive checks behind opt-in markers
+  excluded from the default routine command (stating when they must run).
 - `RUN_BUDGET` counts the implementer's runs as well as the main session's.
 - `FINAL_SUITE` runs once the candidate is stable after review, for any change
   to executable behaviour. Declare `FINAL_SUITE: REUSE_IMPLEMENTATION_CHECK`
-  only when `IMPLEMENTATION_CHECKS` itself runs the full suite.
+  only when `IMPLEMENTATION_CHECKS` itself runs the routine suite (and any
+  affected opt-in slow checks).
 - Static checks and source inspection cannot prove executable behaviour.
 - Name the project's locked linter and formatter where they apply.
 - Older plans may say `REMOTE_BUDGET` and `Remote validation`; they mean
@@ -92,7 +97,7 @@ RUN_BUDGET: <expected number of check invocations, with a one-line justification
 
 ## Complexity budget
 
-State expected sizes. The defaults are about 800 production additions, 1,200
+State expected sizes. The defaults are about 800 production additions, 400
 test additions, 10 changed files, three feature surfaces, one validation path
 per configuration path, and one authority per concept. Scientific `SINGLE_USE`
 plans use the smaller figures in `scientific-analysis`.

@@ -129,23 +129,28 @@ do not authorize test execution.
   materially wrong answers, and checks of only shape or existence when values
   matter. Judge mocks and assertions against the test's stated purpose; a
   shape check is useful when shape is the required behavior.
-- **Proportionate cost:** Question unnecessary data volume, repetitions,
-  setup, dependencies, and helper layers. Prefer the smallest case that still
-  exposes the failure and preserves the relevant scientific properties.
-  Expensive tests need a distinct benefit; keep them outside the routine suite
-  unless their cost is justified, with a separate command and a stated reason
-  to run them.
+- **Proportionate cost:** Check that new or changed tests keep the routine
+  suite fast: minimal inputs and stand-ins for upstream builds or fits, shared
+  fixtures, one small pipeline run across checks, representative cases instead
+  of slow matrices, direct calls over subprocesses, no real `time.sleep` waits,
+  `tmp_path` isolation for parallel runs, and opt-in markers excluded from the
+  default routine command for genuinely expensive checks (with a separate
+  command and rule for when they must run).
 
-For a test-quality finding, cite the missed failure or redundant coverage and
-recommend the smallest useful correction, replacement, consolidation, or
-removal. Apply the blocking rules below; test count, line count, and stylistic
-preferences alone do not justify a blocker. Include test quality and any limits
-of that assessment in `REVIEW_COVERAGE`.
+For a test-quality finding, cite the missed failure, redundant coverage, or
+avoidable runtime cost and recommend the smallest correction, consolidation, or
+removal. Test count, line count, and style alone do not block, but new or
+changed tests that materially slow the routine suite, repeat heavy work
+unnecessarily, or leave opt-in expensive checks in the default routine suite do
+block. Include test quality and any limits of that assessment in
+`REVIEW_COVERAGE`.
 
 ## What blocks
 
 Block only for an observed or deterministic harmful failure on a supported
-path, or failure of an explicit implementation requirement. That includes data
+path, failure of an explicit implementation requirement, or new or changed tests
+that materially slow the routine suite or repeat heavy work unnecessarily (see
+[Test quality](#test-quality)). That includes data
 identity and coding, equations, likelihoods, parameter transforms, primary
 estimands, supported outputs, reproducibility, reliable verification, and
 scope. Any deviation from a value a contract names, such as a threshold, seed,

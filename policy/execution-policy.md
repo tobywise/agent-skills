@@ -20,16 +20,15 @@
 - Report tests not run and any resulting limits on the review. Do not stop an
   otherwise useful review merely because tests were not authorized.
 
-## Keep tests small and useful
+## Keep tests small, fast, and useful
 
-- Add a test only when it protects a meaningful scientific result, required behavior, or a plausible failure that existing tests do not cover.
-- Before adding a test, inspect nearby coverage. Prefer extending or replacing an existing test over adding overlapping tests.
-- Do not add tests merely to exercise each new function, mirror the implementation, or check trivial details.
-- For each new test, state the failure it would catch and why existing tests would miss it. If that justification is weak, omit the test.
-- Use the smallest dataset and fewest repetitions that still expose the failure. Preserve the scientific properties needed to make the check meaningful.
-- Keep computationally demanding tests out of the routine suite unless their cost is justified by the failures they detect. Give them a separate command and state when they must run.
-- When changing tested behavior, remove obsolete coverage and consolidate overlapping tests.
-- Scientific validity checks and fail-fast behavior remain mandatory in the analysis itself; tests do not replace them.
+- Keep the routine suite fast (seconds to a few minutes). If it slows past a few minutes, or one routine test takes tens of seconds, check `--durations` and cut wasted work or move genuinely heavy checks out of the default suite.
+- Add a test only for a meaningful scientific result, required behavior, or plausible failure existing tests miss. Extend or replace nearby tests first; omit weak, trivial, implementation-mirroring, or source-text tests, and prune obsolete or overlapping ones when behavior changes.
+- Use tiny synthetic inputs and stand-ins for upstream steps (such as a small synthetic posterior or one-row table). Test heavy builders, samplers, or renderers once in their own test, not inside downstream tests.
+- Avoid repeated heavy work: share one module- or session-scoped fixture, assert several outputs of one small pipeline run, and test representative distinct cases instead of parametrizing slow checks across every variant.
+- Cut avoidable overhead: call functions directly instead of spawning Python or R subprocesses (keep at most one or two CLI smoke checks), zero out or fake `time.sleep` and retry waits, and write test files only under `tmp_path` (or a per-test temp folder) so the suite can run in parallel.
+- Keep slow checks (real model fits, full pipelines, real-data checks, full figure rendering) behind opt-in markers excluded from the default routine command, with a separate command and a clear rule for when they must run.
+- Tests never replace runtime scientific validity checks or fail-fast behavior.
 
 ## Pull requests
 
@@ -109,7 +108,7 @@
 
 ## Scientific prototype workflow
 
-- A run of the `prototype` skill that declares `WORKFLOW: RAPID_SCIENTIFIC_PROTOTYPE` may relax this policy's rules on plans, unit tests, the full suite, Python docstrings, and dependency declarations, exactly as that skill specifies. Follow the skill for everything else about prototypes.
+- A run of the `prototype` skill that declares `WORKFLOW: RAPID_SCIENTIFIC_PROTOTYPE` may relax this policy's rules on plans, unit tests, the routine suite, Python docstrings, and dependency declarations, exactly as that skill specifies. Follow the skill for everything else about prototypes.
 - Scientific fail-fast rules, the dependency rule above, and the `run-checks` rules remain fully in force.
 
 ## Completion criteria
@@ -123,6 +122,6 @@ not authorize running tests during a review.
 Before reporting implementation work complete:
 
 1. Run a targeted selection of tests while iterating, following `run-checks`.
-2. Once the code is stable, run the full suite once, following `run-checks`. A passing run on unchanged code can be reused; work with no executable behavior, such as documentation only, is exempt. Also run broader or expensive checks, such as demanding tests kept out of the routine suite, when the affected scientific computation or shared behavior warrants them.
+2. Once the code is stable, run the routine suite once, following `run-checks`. A passing run on unchanged code can be reused; work with no executable behavior, such as documentation only, is exempt. Run opt-in slow checks only when the change touches the specific computation, sampler, real-data step, or output they cover.
 3. Report the exact command, result, and any relevant checks not run.
 4. Distinguish test failure from environment, infrastructure, timeout, or cancellation failure.

@@ -81,7 +81,7 @@ Do not use several separate one-shot commands for related checks. Batch them int
 
 - Cold GCP provisioning may take 60-120 seconds before repository sync begins.
 - Give any Crabbox shell command at least a 600 second timeout. Where the shell tool takes an explicit timeout, set it; where it does not, do not treat a slow command as hung.
-- If a run may outlast the shell tool's foreground limit (600 seconds in Claude Code; cold Python runs and full test suites often do), start it in the background from the outset and wait for its exit notification. Waiting on that notification replaces polling with `sleep` or `until grep` loops.
+- If a run may outlast the shell tool's foreground limit (600 seconds in Claude Code; cold provisioning or heavy checks can approach this), start it in the background from the outset and wait for its exit notification. Waiting on that notification replaces polling with `sleep` or `until grep` loops.
 - A foreground run moved to the background at the limit is still running: wait for it rather than starting it again.
 - Do not cancel a command merely because provisioning or SSH bootstrap appears slow.
 - A timeout or cancellation is not a test result.
@@ -96,7 +96,7 @@ Preferred:
 cbrun-uv bash -lc 'set -Eeuo pipefail; uv run ruff check .; uv run pytest tests/test_fit.py tests/test_io.py'
 ```
 
-This runs a targeted selection; the full suite runs once at the end, as
+This runs a targeted selection; the routine suite runs once at the end, as
 `run-checks` describes.
 
 Avoid separate cold starts for each test file or check. Let command output stream normally; do not pipe long-running commands through `head`, `tail`, or `grep` unless necessary.
