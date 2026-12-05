@@ -75,12 +75,16 @@ Prefer symbol-aware search tools, when available, over paging whole files.
 
 Inspect the diff, scope, contracts, required proof, forbidden patterns,
 visible failure behavior, and agreement between analogous paths. Do not reward
-partial work because tests pass. Also check:
+partial work because tests pass.
 
-- **Required estimates:** Trace each required estimate from where it is
-  computed to where it is saved, through unchanged code as well as the diff.
-  Look for branches that silently skip it, such as a `continue`, an empty
-  default, or a filter that drops rows without raising.
+**Review the guarantee at the point where someone relies on it.** Trace the
+relevant paths to that point, including unchanged code that the change exposes
+to a new workflow. Follow failures and retries through to what can still be
+published or read.
+
+- **Required estimates:** Check that every required estimate reaches the saved
+  output and its consumers. Look for branches that silently skip it, such as a
+  `continue`, an empty default, or a filter that drops rows without raising.
 - **Dropped units:** When a whole unit drops out, such as a participant with
   no sessions left after exclusions, check what happens to every count,
   denominator, and index that depends on it.
@@ -230,6 +234,10 @@ A blocking `DESIGN`, `SCOPE`, `PLAN_GAP`, or `TEST_ORACLE` finding means the pla
 needs revising, not just the code: use `ESCALATE`.
 
 ## Report
+
+For each defect, state what the user or downstream consumer must be able to rely
+on. Report paths that break the same guarantee in one finding. Describe the
+smallest check that would show the fix holds across those paths.
 
 Write each `HARM` in one to three sentences of at most 25 words, in active
 voice and common words. Explain the consequence; don't just repeat the evidence.
