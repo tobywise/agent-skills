@@ -53,5 +53,6 @@ unsupported-use UX. If a coherent safe rework exceeds the single-use tripwires,
 recommend an approved vertical split through `/create-multiple-plans` and stop
 instead of forcing one oversized plan.
 
-After writing, start the overview that `planning` describes. Return only the
-created plan path, the overview addresses, and one concise summary.
+After writing, start the overview that `planning` describes. Return the created
+plan path, the overview addresses, one concise summary, and the "Where we are"
+and next-steps block — omit the full plan text.

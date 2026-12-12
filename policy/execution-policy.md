@@ -54,12 +54,18 @@
 
 ## Next steps for the user
 
-- When a status update leaves two or more items for the user (pull requests, proposed issues, `needs-human` steps, decisions), end it with a table that ranks them by how much work each one unblocks, most first.
+- After finishing a milestone (a plan, an implementation, a review, a PR, or a status update), end with two short parts:
+  1. **Where we are**: a brief snapshot of what is **done**, **in flight**, and **remaining** in the project, using the plans, branches, PRs, and issues already in view.
+  2. **Next steps**: a table ranking every pending item by how much work it unblocks, most first — even when there is only one item. Include user actions (PRs to merge, `needs-human` steps, proposed issues, decisions) and ready next steps the user can ask you to run.
 
   | # | Item | Your action | Unblocks |
   |---|------|-------------|----------|
   | 1 | PR #12 | Review and merge | PR #14; plan 3 |
   | 2 | Issue #18 (`needs-human`) | Run the HPC fit | Merge of PR #14 |
+  | 3 | Plan 3 (`plans/03-fit.md`) | Ask to run `/orchestrate` | Model diagnostics |
+
+- Skip this for quick questions or short factual replies with no project work completed.
+- When the user asks where the project stands, what is left, or what is blocked, load the `project-status` skill to inspect the repository and GitHub before reporting.
 
 ## Plain language
 

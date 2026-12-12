@@ -13,5 +13,5 @@ already given an explicit, coherent split, propose numbered vertical slices and
 get approval before writing any file. Every plan must meet the full `planning`
 format on its own.
 
-Return only the plan paths, in order, the overview addresses from `planning`,
-and a short summary.
+Return the plan paths, in order, the overview addresses from `planning`, a short
+summary, and the "Where we are" and next-steps block — omit the full plan text.

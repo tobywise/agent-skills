@@ -40,6 +40,7 @@ it by name in Codex. Agents also load skills themselves when a task matches.
 | `create-plan` | Write an implementation-ready plan, or revise one |
 | `create-multiple-plans` | Split large work into ordered, independently useful plans |
 | `orchestrate` | Carry a plan through implement → review → verify from the main session |
+| `project-status` | Check where the project stands and rank next steps by how much work each unblocks |
 | `run-checks` | Run the relevant tests while iterating and the routine suite at the end, locally or on remote workers |
 
 Every finished plan also opens as a read-only HTML overview in your browser. It

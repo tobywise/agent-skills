@@ -75,5 +75,5 @@ load `review-implementation` or `scientific-risk-review` for those steps.
 Summarise what was built, the final review decision, the exact verification
 commands and their results, anything unverified or accepted, open
 questions, any proposed issues with their severity and likelihood ratings,
-and any `needs-human` issues opened. If two or more items need the user, end
-with a table that ranks them by how much work each one unblocks.
+and any `needs-human` issues opened. End with the "Where we are" snapshot and
+ranked next-steps table from the execution policy.
