@@ -16,15 +16,49 @@ live in the next session everywhere. Skills use the open
 
 ## Quick start
 
+### Skills only (recommended if you just want the skills)
+
+Install globally across Claude Code, Codex, OpenCode, Antigravity, Cursor, and
+other Agent Skills platforms with the open Skills CLI:
+
+```sh
+npx skills add tobywise/agent-skills -g
+```
+
+To install a single skill or update later:
+
+```sh
+npx skills add tobywise/agent-skills@project-status -g
+npx skills update
+```
+
+This installs the skills only — not the custom agents, OpenCode commands, or
+always-on policy.
+
+### Full setup (skills, agents, OpenCode commands, and optional policy)
+
+**One-liner** (clones into `~/.local/share/agent-skills` — override with
+`AGENT_SKILLS_DIR` — and runs the installer):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/tobywise/agent-skills/main/scripts/bootstrap.sh | bash
+# or include the always-on policy:
+curl -fsSL https://raw.githubusercontent.com/tobywise/agent-skills/main/scripts/bootstrap.sh | bash -s -- --with-policy
+```
+
+**Manual clone** (if you want the checkout in your own projects folder):
+
 ```sh
 git clone https://github.com/tobywise/agent-skills.git
 cd agent-skills
 bash scripts/install.sh               # add --with-policy for the always-on rules
 ```
 
-Restart each platform afterwards. Re-run the installer after a `git pull` or
-after adding or removing anything. It only creates, updates or prunes its own
-symlinks, plus one import line in `~/.claude/CLAUDE.md` with `--with-policy`.
+Restart each platform afterwards. The installer links a `post-merge` git hook
+so future `git pull` runs refresh symlinks automatically; re-run
+`bash scripts/install.sh` manually after adding or removing local files. It
+only creates, updates or prunes its own symlinks, plus one import line in
+`~/.claude/CLAUDE.md` with `--with-policy`.
 
 Needs `bash` and `git`, plus Node.js 20 or later for `plan-review` and the plan overview, and `node` for `langsmith-review`. On macOS, install
 GNU `findutils` and a current `bash`.
@@ -70,6 +104,7 @@ inspect existing test evidence; running tests requires explicit approval for tha
 
 | Other | |
 |---|---|
+| `github-issue-report` | Draft or post concise GitHub issue reports with decision bullets and Matplotlib figures |
 | `planning` | The shared plan format the other plan skills use, and the HTML overview of each finished plan |
 | `slide-deck` | A navigable HTML slide deck explaining a topic |
 | `langsmith-review`, `debrief` | Inspect or debrief agent runs from LangSmith traces* |
