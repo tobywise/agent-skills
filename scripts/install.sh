@@ -212,6 +212,26 @@ if [ "$WITH_POLICY" = 1 ]; then
   fi
 fi
 
+# --- Git hook (auto-refresh on git pull) ------------------------------------
+# Symlink post-merge so `git pull` refreshes skill, agent, and command links
+# automatically. Never overwrite an existing custom hook file.
+
+HOOK_SRC="$REPO_ROOT/scripts/hooks/post-merge"
+if [ -f "$HOOK_SRC" ] && git -C "$REPO_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  hook_dst="$(git -C "$REPO_ROOT" rev-parse --git-path hooks/post-merge)"
+  case "$hook_dst" in
+    /*) ;;
+    *)  hook_dst="$REPO_ROOT/$hook_dst" ;;
+  esac
+  log "Git hook:"
+  if [ -e "$hook_dst" ] && [ ! -L "$hook_dst" ]; then
+    warn "${hook_dst/#$HOME/\~} exists and is not a symlink; skipping post-merge hook"
+  else
+    mkdir -p "$(dirname "$hook_dst")"
+    link "$HOOK_SRC" "$hook_dst"
+  fi
+fi
+
 log ""
 log "Installed ${#SKILLS[@]} skills: ${SKILLS[*]}"
 log "Installed ${#AGENT_NAMES[@]} agents: ${AGENT_NAMES[*]}"

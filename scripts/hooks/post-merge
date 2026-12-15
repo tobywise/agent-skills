@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# Git post-merge hook: refresh symlinks after `git pull` so newly added or
+# removed skills, agents, and OpenCode commands stay in sync automatically.
+
+set -Eeuo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+exec bash "$REPO_ROOT/scripts/install.sh"
