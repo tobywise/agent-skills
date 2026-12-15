@@ -69,10 +69,10 @@
 
 ## Plain language
 
-- Readers are scientists, not software engineers. Write everything a person reads in plain English (ISO 24495-1): docs, comments, docstrings, messages, and the names of functions, variables, and files.
-- Scientific terms are fine; software-engineering jargon is not. Say what the code does, and name things after what they mean in the analysis, not after software patterns (for example, "participant data", not "data manager"). Follow the project's existing naming style.
-- Write prose with the ASD-STE100 Simplified Technical English writing rules. Keep accurate scientific terms even where STE's word list lacks them.
-- Apply this to new or changed text; do not rename existing public names unless asked.
+- Write for a busy manager switching between tasks who needs to grasp what you mean and why it matters on the first read. Assume they do not hold the context, shorthand, or statistical method in their head; explain too simply rather than trying to sound clever.
+- Apply this to everything a person reads: chat replies, plans, summaries, docs, comments, docstrings, messages, and code names.
+- Say what is happening and why it matters in everyday words before any technical label. Explain statistical and modelling terms on first use, spell out abbreviations ("group by severity", not "G×S"), and write short, active-voice sentences (ASD-STE100 style) without stacked jargon ("simulated straight-line data", not "Gaussian latent worlds").
+- Name code after what it means in the analysis, not software patterns ("participant data", not "data manager"). Apply these rules to new or changed text; keep existing naming style and public names unless asked.
 
 ## Didactic inline comments
 
