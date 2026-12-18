@@ -2,8 +2,6 @@
 name: code-implementer
 description: Implements a plan with the smallest correct change and runs its targeted checks at most twice, never the full suite.
 mode: subagent
-model: openai/gpt-6-sol
-variant: medium
 permission:
   edit: allow
   skill: allow

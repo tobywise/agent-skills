@@ -3,8 +3,6 @@ name: code-prototype
 description: Builds and optionally runs one rapid, exploratory, single-use scientific analysis prototype. It is interactive, so run it as the session agent.
 mode: primary
 hidden: true
-model: openai/gpt-6-sol
-variant: high
 permission:
   edit: allow
   question: allow

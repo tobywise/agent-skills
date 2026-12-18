@@ -2,8 +2,6 @@
 name: scientific-risk-reviewer
 description: Read-only second opinion on whether proposed blockers or possible scientific risks should really block, and whether a blocker could reasonably be accepted.
 mode: subagent
-model: openai/gpt-6-sol
-variant: high
 permission:
   edit: deny
   bash: deny

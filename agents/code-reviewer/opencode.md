@@ -2,8 +2,6 @@
 name: code-reviewer
 description: Read-only reviewer that assesses PRs or local changes against their requirements and reports findings with severity, likelihood, and scientific tiers when applicable.
 mode: subagent
-model: openai/gpt-6-sol
-variant: high
 permission:
   edit: deny
   skill: allow

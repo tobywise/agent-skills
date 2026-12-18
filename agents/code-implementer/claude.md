@@ -1,7 +1,7 @@
 ---
 name: code-implementer
 description: Implements a plan with the smallest correct change and runs its targeted checks at most twice, never the full suite.
-model: claude-sonnet-5-5
+model: sonnet
 effort: high
 ---
 
