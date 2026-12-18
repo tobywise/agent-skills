@@ -135,11 +135,50 @@ implementer follows the plan directly; the other agents load their skills.
 | `code-implementer` | The supplied plan | Edits code, writes tests, runs the plan's targeted checks at most twice |
 | `code-reviewer` | `review-implementation` | Read-only (on Claude Code and Antigravity it keeps a shell for `git diff`) |
 | `scientific-risk-reviewer` | `scientific-risk-review` | Read-only, no shell |
+| `code-prototype` | `prototype` | Unrestricted. It asks you questions, so start it as the session (`claude --agent code-prototype`, `agy --agent code-prototype`, or `/prototype` in OpenCode) rather than delegating to it. There's no Codex version; use the skill there. |
+
+### Which model each agent runs on
+
+No agent file names a dated model version, so the agents move to new models
+when they ship, without edits here.
+
+| Platform | `code-implementer` | Other agents | To change it |
+|---|---|---|---|
+| Claude Code | `sonnet`, the latest Sonnet | `opus`, the latest Opus | Edit the name in `agents/<name>/claude.md`, or see below |
+| OpenCode | The session's model | The session's model | Your own config file (below) |
+| Codex | The session's model, high effort | The same | `model` in `~/.codex/config.toml` |
+| Antigravity | The session's model | The same | `"model"` in `~/.gemini/antigravity-cli/settings.json`, or `agy --model` |
+
+**Claude Code.** To hold every agent on one exact model, for example to try a
+new model early or to stay on an old one, set what `sonnet` and `opus` mean in
+the `env` block of `~/.claude/settings.json`. This also changes your main
+session whenever it uses that name.
+
+```json
+{ "env": { "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+           "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5" } }
+```
+
+**OpenCode.** With no model set, each agent runs on the model of the session
+that started it, at that session's effort. To choose a model and effort per
+agent, add them to your own `~/.config/opencode/opencode.json` (or `.jsonc`).
+The text after `#` is the reasoning effort. Neither `git pull` nor the
+installer touches this file. For example, to keep the implementer cheaper than
+the reviewers:
+
+```jsonc
+{
+  "agents": {
+    "code-implementer":         { "model": "openai/gpt-6-sol#medium" },
+    "code-reviewer":            { "model": "openai/gpt-6-sol#high" },
+    "scientific-risk-reviewer": { "model": "openai/gpt-6-sol#high" },
+    "code-prototype":           { "model": "openai/gpt-6-sol#high" }
+  }
+}
+```
 
 Antigravity agents can't name a model; they choose only `inherit`, `flash` or
-`pro`. Its agents use `inherit`, so they run on the session's model. Set that
-with `"model"` in `~/.gemini/antigravity-cli/settings.json` or `agy --model`.
-| `code-prototype` | `prototype` | Unrestricted. It asks you questions, so start it as the session (`claude --agent code-prototype`, `agy --agent code-prototype`, or `/prototype` in OpenCode) rather than delegating to it. There's no Codex version; use the skill there. |
+`pro`. Its agents use `inherit`.
 
 ## Always-on policy (optional)
 
@@ -202,6 +241,9 @@ Override install locations with `AGENTS_HOME`, `CLAUDE_HOME`, `CODEX_HOME`,
   skill. Claude Code, Codex and Antigravity need nothing extra.
 - **Agent:** put its instructions in a skill, then add `agents/<name>/` with
   a file for each platform you want. Copy an existing agent as a template.
+  Name a model family such as `opus` or `sonnet`, or leave the model out so
+  the agent uses the session's model. Never name a dated version such as
+  `claude-sonnet-5-5`: the agent would stay on it after newer models ship.
 
 > [!WARNING]
 > In agent frontmatter, a `description` containing `: ` (colon, space) breaks
