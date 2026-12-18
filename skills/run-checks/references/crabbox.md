@@ -64,6 +64,23 @@ cbrun-uv --once uv run pytest
 
 Do not use several separate one-shot commands for related checks. Batch them into one invocation.
 
+## API keys and output files
+
+Workers get no environment variables from the controller and return no files unless a run opts in with these settings:
+
+- `CBRUN_ALLOW_ENV`: comma-separated variable names to forward, such as `ANTHROPIC_API_KEY`.
+- `CBRUN_ENV_FROM_PROFILE`: a local env file outside the checkout that holds their values, such as `$HOME/.env`. It needs `CBRUN_ALLOW_ENV`.
+- `CBRUN_ARTIFACT_GLOB`: comma-separated globs, relative to the checkout, for files to bring back, such as `pilot/**`.
+
+```bash
+CBRUN_ALLOW_ENV=ANTHROPIC_API_KEY CBRUN_ENV_FROM_PROFILE="$HOME/.env" CBRUN_ARTIFACT_GLOB='pilot/**' \
+    cbrun-uv uv run python run_pilot.py
+```
+
+- Forward a secret only when the check needs it, and keep its value inside the environment: out of command arguments, output, and files the run collects or commits.
+- An invalid setting exits `2` before any GCP work.
+- Collected files arrive as `.crabbox/runs/<lease-id>/<lease-id>-artifacts.tgz` in the local checkout; stderr prints the path. The next reusable run overwrites it, so extract it first. Keep `.crabbox/` in `.gitignore`.
+
 ## Python on workers
 
 - Prefer `cbrun-uv` when its project requirements are present.
